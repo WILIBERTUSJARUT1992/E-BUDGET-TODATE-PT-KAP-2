@@ -1,156 +1,1866 @@
+
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E-BUDGET | Estate Budget Monitoring System</title>
+
 <style>
-:root{--bg:#f3f6f4;--panel:#fff;--ink:#17251e;--muted:#6b7a71;--green:#176b45;--green2:#e6f3eb;--line:#e2e9e4;--red:#b42318;--amber:#a15c00;--shadow:0 8px 28px #183b2510}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:white;font-weight:650}button.secondary{background:#edf2ee;color:#234332}button.danger{background:#fff0ef;color:var(--red)}button.small{padding:6px 9px;font-size:12px;margin:2px}
+:root{
+--bg:#f3f6f4;--panel:#fff;--ink:#17251e;
+--muted:#6b7a71;--green:#176b45;--green2:#e6f3eb;
+--line:#e2e9e4;--red:#b42318;--amber:#a15c00;
+--shadow:0 8px 28px #183b2510
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:white;font-weight:650}
+button.secondary{background:#edf2ee;color:#234332}
+button.danger{background:#fff0ef;color:var(--red)}
+button.small{padding:6px 9px;font-size:12px;margin:2px}
 input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink);min-width:0}
 label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:5px}
 .login-wrap{min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(140deg,#123c2a,#176b45)}
 .login{background:white;width:min(420px,100%);padding:28px;border-radius:20px;box-shadow:var(--shadow)}
-.brand{font-weight:850;letter-spacing:.04em;color:var(--green)}.login h1{font-size:25px;margin:8px 0}.muted{color:var(--muted)}.error{color:var(--red);font-size:13px;margin-top:10px;white-space:pre-wrap}
-#app{display:none}.top{height:auto;min-height:64px;background:#123c2a;color:white;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:12px;flex-wrap:wrap}.top .brand{color:#fff;font-size:17px}.top small{color:#c8ddcf}
+.brand{font-weight:850;letter-spacing:.04em;color:var(--green)}
+.login h1{font-size:25px;margin:8px 0}
+.muted{color:var(--muted)}
+.error{color:var(--red);font-size:13px;margin-top:10px;white-space:pre-wrap}
+#app{display:none}
+.top{height:auto;min-height:64px;background:#123c2a;color:white;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:12px;flex-wrap:wrap}
+.top .brand{color:#fff;font-size:17px}
+.top small{color:#c8ddcf}
 .shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 64px)}
 aside{background:#fff;border-right:1px solid var(--line);padding:16px 12px}
-nav{display:grid;gap:5px}nav button{background:transparent;color:#42554a;text-align:left;font-weight:600;padding:11px 12px}nav button.active,nav button:hover{background:var(--green2);color:var(--green)}
+nav{display:grid;gap:5px}
+nav button{background:transparent;color:#42554a;text-align:left;font-weight:600;padding:11px 12px}
+nav button.active,nav button:hover{background:var(--green2);color:var(--green)}
 main{padding:22px;min-width:0;max-width:1600px;width:100%;margin:auto}
-h1{font-size:24px;margin:0 0 5px}h2{font-size:17px;margin:0 0 14px}.sub{color:var(--muted);margin-bottom:20px}
+h1{font-size:24px;margin:0 0 5px}
+h2{font-size:17px;margin:0 0 14px}
+.sub{color:var(--muted);margin-bottom:20px}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
 .card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
-.kpi .k{font-size:12px;color:var(--muted)}.kpi .v{font-size:23px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}.kpi .hint{font-size:11px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{min-width:0}.wide{grid-column:1/-1}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:23px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}
+.kpi .hint{font-size:11px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field{min-width:0}
+.wide{grid-column:1/-1}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:650px;background:#fff}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}th{background:#f5f8f6;color:#526359;font-size:12px}tr:last-child td{border-bottom:0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;min-width:650px;background:#fff}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}
+th{background:#f5f8f6;color:#526359;font-size:12px}
+tr:last-child td{border-bottom:0}
 .pill{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--green2);color:var(--green);font-size:11px;font-weight:700}
-.progress{height:9px;background:#edf1ee;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green)}
-.hidden{display:none!important}.notice{padding:11px 13px;border-radius:10px;background:#fff8e8;color:#805000;margin:10px 0;font-size:13px}
+.progress{height:9px;background:#edf1ee;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--green)}
+.hidden{display:none!important}
+.notice{padding:11px 13px;border-radius:10px;background:#fff8e8;color:#805000;margin:10px 0;font-size:13px}
 canvas{width:100%;height:240px;display:block}
-@media(max-width:900px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px;overflow:auto}nav{display:flex;min-width:max-content}nav button{white-space:nowrap;padding:9px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){main{padding:14px}.cards,.grid2,.formgrid{grid-template-columns:1fr}.top{padding:12px 14px}.kpi .v{font-size:21px}.wide{grid-column:auto}}
+
+/* LAPORAN PRODUKSI */
+#page-production .production-head{
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap
+}
+#page-production table{
+border-collapse:collapse;
+min-width:1450px
+}
+#page-production table th{
+background:#dff0d8;color:#17251e;
+border:1px solid #222;text-align:center;
+vertical-align:middle;white-space:nowrap
+}
+#page-production table td{
+border:1px solid #333;text-align:center;
+white-space:nowrap
+}
+#page-production .tablewrap{border-radius:4px}
+.production-budget{
+background:#d9effb;padding:12px;
+border:1px solid #8bbbd3;border-radius:8px;
+text-align:center;min-width:190px
+}
+.production-budget strong{font-size:22px}
+
+@media(max-width:900px){
+.shell{grid-template-columns:1fr}
+aside{border-right:0;border-bottom:1px solid var(--line);padding:8px;overflow:auto}
+nav{display:flex;min-width:max-content}
+nav button{white-space:nowrap;padding:9px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+main{padding:14px}
+.cards,.grid2,.formgrid{grid-template-columns:1fr}
+.top{padding:12px 14px}
+.kpi .v{font-size:21px}
+.wide{grid-column:auto}
+}
 </style>
 </head>
+
 <body>
-<section id="loginView" class="login-wrap"><div class="login">
- <div class="brand">E-BUDGET</div><h1>Estate Budget Monitoring</h1>
- <p class="muted">Masuk menggunakan akun Firebase Authentication yang sudah terdaftar.</p>
- <form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div>
- <div class="field" style="margin-top:12px"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div>
- <button style="width:100%;margin-top:16px" type="submit">Masuk</button></form>
- <div id="loginError" class="error"></div><p class="muted" style="font-size:11px;margin-top:18px">Project: e-budget-a4a60</p>
-</div></section>
+
+<!-- LOGIN -->
+<section id="loginView" class="login-wrap">
+<div class="login">
+<div class="brand">E-BUDGET</div>
+<h1>Estate Budget Monitoring</h1>
+<p class="muted">Masuk menggunakan akun Firebase Authentication yang sudah terdaftar.</p>
+
+<form id="loginForm">
+<div class="field">
+<label>Email</label>
+<input id="email" type="email" autocomplete="username" required>
+</div>
+<div class="field" style="margin-top:12px">
+<label>Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+</div>
+<button style="width:100%;margin-top:16px" type="submit">Masuk</button>
+</form>
+<div id="loginError" class="error"></div>
+<p class="muted" style="font-size:11px;margin-top:18px">Project: e-budget-a4a60</p>
+</div>
+</section>
+
+<!-- APLIKASI -->
 <div id="app">
-<header class="top"><div><div class="brand">E-BUDGET <small> / ESTATE MONITORING</small></div><small id="who"></small></div><button id="logout" class="secondary">Keluar</button></header>
-<div class="shell"><aside><nav id="nav">
-<button data-page="dashboard" class="active">▦ Dashboard</button><button data-page="report">＋ Input Laporan Harian</button>
-<button data-page="budget">▤ Master Budget & Due Date</button><button data-page="history">▥ Riwayat Laporan</button>
-<button data-page="materials">♧ Material & Stok</button><button data-page="summary">◷ Rekap To Date</button>
-<button data-page="plans">☷ Rencana Kerja Berikutnya</button><button data-page="users" id="usersNav" class="hidden">♙ Manajemen User</button>
-</nav></aside><main>
-<section id="page-dashboard" class="page"><h1>Dashboard E-BUDGET</h1><div class="sub">Ringkasan Budget • Actual • To Date • Due Date</div>
-<div class="cards"><div class="card kpi"><div class="k">Total Budget (indikatif)</div><div class="v" id="kBudget">0</div><div class="hint">Akumulasi kuantitas budget</div></div>
-<div class="card kpi"><div class="k">Actual Hari Ini</div><div class="v" id="kActual">0</div><div class="hint">Jumlah input hari ini</div></div>
-<div class="card kpi"><div class="k">To Date</div><div class="v" id="kTodate">0</div><div class="hint">Akumulasi laporan tersimpan</div></div>
-<div class="card kpi"><div class="k">Sisa Budget (indikatif)</div><div class="v" id="kRemain">0</div><div class="hint">Budget dikurangi To Date</div></div></div>
-<div class="grid2"><div class="panel"><h2>Budget vs To Date per Modul</h2><canvas id="mainChart" width="900" height="280"></canvas></div><div class="panel"><h2>Due Date Terdekat</h2><div id="dueList" class="muted">Belum ada data due date.</div></div></div>
-<div class="panel" style="margin-top:14px"><h2>Ringkasan Modul</h2><div id="moduleCards" class="cards"></div></div></section>
 
-<section id="page-report" class="page hidden"><h1>Input Laporan Harian</h1><div class="sub">Input aktual global per pekerjaan, bukan per anggota.</div><div class="panel"><form id="reportForm" class="formgrid">
-<div><label>Tanggal</label><input name="date" type="date" required></div><div><label>Modul</label><select name="module"><option>panen</option><option>transportasi</option><option>manuring</option><option>spraying</option><option>weeding</option><option>pruning</option></select></div>
-<div><label>Item pekerjaan</label><input name="item" placeholder="Contoh: Panen TBS" required></div><div><label>Blok</label><input name="block" placeholder="Contoh: L36"></div>
-<div><label>Jumlah / Actual</label><input name="quantity" type="number" step="any" min="0" required></div><div><label>Satuan</label><input name="unit" placeholder="ton / ha / pokok / JJG" required></div>
-<div><label>HK</label><input name="hk" type="number" step="1" min="0" value="0"></div><div><label>Tonase (opsional)</label><input name="tonase" type="number" step="any" min="0"></div><div><label>JJG (opsional)</label><input name="jjg" type="number" step="1" min="0"></div>
-<div class="wide"><label>Catatan</label><textarea name="note" rows="2"></textarea></div><div class="wide"><button type="submit">Simpan Laporan</button></div></form><div id="reportMsg" class="error"></div></div></section>
+<header class="top">
+<div>
+<div class="brand">E-BUDGET <small>/ ESTATE MONITORING</small></div>
+<small id="who"></small>
+</div>
+<button id="logout" class="secondary">Keluar</button>
+</header>
 
-<section id="page-budget" class="page hidden"><h1>Master Budget & Due Date</h1><div class="sub">Simpan target budget, HK, material, periode, dan tanggal penyelesaian.</div><div class="panel"><form id="budgetForm" class="formgrid">
-<div><label>Modul</label><select name="module"><option>panen</option><option>transportasi</option><option>manuring</option><option>spraying</option><option>weeding</option><option>pruning</option></select></div>
-<div><label>Nama pekerjaan / item</label><input name="item" required></div><div><label>Budget kuantitas</label><input name="budgetQty" type="number" step="any" min="0" required></div>
-<div><label>Satuan</label><input name="budgetUnit" placeholder="ton / ha / pokok" required></div><div><label>Budget HK</label><input name="budgetHK" type="number" step="any" min="0" value="0"></div><div><label>Budget material</label><input name="budgetMaterial" type="number" step="any" min="0" value="0"></div>
-<div><label>Periode / Tahun</label><input name="period" value="2026"></div><div><label>Due Date / Target selesai</label><input name="dueDate" type="date"></div><div><label>Blok (opsional)</label><input name="block"></div>
-<div class="wide"><label>Catatan</label><textarea name="note" rows="2"></textarea></div><div class="wide"><button type="submit">Simpan Budget</button><button type="button" class="secondary hidden" id="cancelBudgetEdit">Batal Edit</button></div></form><div id="budgetMsg" class="error"></div></div>
-<div class="panel" style="margin-top:14px"><h2>Daftar Budget</h2><div class="tablewrap"><table><thead><tr><th>Modul</th><th>Item</th><th>Budget</th><th>HK</th><th>Due Date</th><th>Periode</th><th>Aksi</th></tr></thead><tbody id="budgetRows"></tbody></table></div></div></section>
+<div class="shell">
 
-<section id="page-history" class="page hidden"><h1>Riwayat Laporan</h1><div class="sub">Seluruh input aktual yang tersimpan di daily_reports.</div><div class="panel"><div class="toolbar"><input id="historyFilter" placeholder="Cari modul, item, atau blok..."></div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Modul</th><th>Item</th><th>Blok</th><th>Actual</th><th>HK</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="historyRows"></tbody></table></div></div></section>
+<aside>
+<nav id="nav">
+<button data-page="dashboard" class="active">▦ Dashboard</button>
+<button data-page="production">📊 Laporan Produksi</button>
+<button data-page="report">＋ Input Laporan Harian</button>
+<button data-page="budget">▤ Master Budget & Due Date</button>
+<button data-page="history">▥ Riwayat Laporan</button>
+<button data-page="materials">♧ Material & Stok</button>
+<button data-page="summary">◷ Rekap To Date</button>
+<button data-page="plans">☷ Rencana Kerja Berikutnya</button>
+<button data-page="users" id="usersNav" class="hidden">♙ Manajemen User</button>
+</nav>
+</aside>
 
-<section id="page-materials" class="page hidden"><h1>Material & Stok</h1><div class="sub">Pencatatan pemakaian material dan pergerakan stok.</div><div class="grid2">
-<div class="panel"><h2>Input Pemakaian Material</h2><form id="materialForm" class="formgrid"><div><label>Tanggal</label><input name="date" type="date" required></div><div><label>Modul</label><select name="module"><option>manuring</option><option>spraying</option><option>weeding</option><option>pruning</option></select></div><div><label>Blok</label><input name="block"></div><div><label>Nama material</label><input name="materialName" required></div><div><label>Jumlah</label><input name="quantity" type="number" step="any" required></div><div><label>Satuan</label><input name="unit" placeholder="kg / liter" required></div><div class="wide"><label>Catatan</label><input name="note"></div><div class="wide"><button>Simpan Pemakaian</button></div></form><div id="materialMsg" class="error"></div></div>
-<div class="panel"><h2>Pergerakan Stok</h2><form id="stockForm" class="formgrid"><div><label>Tanggal</label><input name="date" type="date" required></div><div><label>Material</label><input name="materialName" required></div><div><label>Jenis</label><select name="movementType"><option>IN</option><option>OUT</option><option>ADJUSTMENT</option></select></div><div><label>Jumlah</label><input name="quantity" type="number" step="any" required></div><div><label>Satuan</label><input name="unit" required></div><div><label>Referensi</label><input name="reference"></div><div class="wide"><button>Simpan Pergerakan</button></div></form><div id="stockMsg" class="error"></div></div></div>
-<div class="panel" style="margin-top:14px"><h2>Riwayat Pemakaian Material</h2><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Modul</th><th>Blok</th><th>Material</th><th>Jumlah</th><th>Aksi</th></tr></thead><tbody id="materialRows"></tbody></table></div></div></section>
+<main>
 
-<section id="page-summary" class="page hidden"><h1>Rekap To Date</h1><div class="sub">Rekap berdasarkan modul, item, dan satuan.</div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Modul</th><th>Item</th><th>Budget</th><th>Actual / To Date</th><th>Sisa</th><th>Progress</th></tr></thead><tbody id="summaryRows"></tbody></table></div></div></section>
+<!-- DASHBOARD -->
+<section id="page-dashboard" class="page">
+<h1>Dashboard E-BUDGET</h1>
+<div class="sub">Ringkasan Budget • Actual • To Date • Due Date</div>
 
-<section id="page-plans" class="page hidden"><h1>Rencana Kerja Berikutnya</h1><div class="sub">Rencana kerja gabungan untuk tanggal berikutnya.</div><div class="panel"><form id="planForm" class="formgrid"><div><label>Tanggal rencana</label><input name="date" type="date" required></div><div><label>Jenis pekerjaan</label><select name="module"><option>panen</option><option>transportasi</option><option>manuring</option><option>spraying</option><option>weeding</option><option>pruning</option></select></div><div><label>Item pekerjaan</label><input name="item" required></div><div><label>Blok</label><input name="block"></div><div><label>Target</label><input name="target" type="number" step="any"></div><div><label>Satuan</label><input name="unit"></div><div class="wide"><label>Catatan</label><input name="note"></div><div class="wide"><button>Simpan Rencana</button><button type="button" class="secondary hidden" id="cancelPlanEdit">Batal Edit</button></div></form><div id="planMsg" class="error"></div><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Tanggal</th><th>Modul</th><th>Item</th><th>Blok</th><th>Target</th><th>Aksi</th></tr></thead><tbody id="planRows"></tbody></table></div></div></section>
+<div class="cards">
+<div class="card kpi">
+<div class="k">Total Budget (indikatif)</div>
+<div class="v" id="kBudget">0</div>
+<div class="hint">Akumulasi kuantitas budget</div>
+</div>
+<div class="card kpi">
+<div class="k">Actual Hari Ini</div>
+<div class="v" id="kActual">0</div>
+<div class="hint">Jumlah input hari ini</div>
+</div>
+<div class="card kpi">
+<div class="k">To Date</div>
+<div class="v" id="kTodate">0</div>
+<div class="hint">Akumulasi laporan tersimpan</div>
+</div>
+<div class="card kpi">
+<div class="k">Sisa Budget (indikatif)</div>
+<div class="v" id="kRemain">0</div>
+<div class="hint">Budget dikurangi To Date</div>
+</div>
+</div>
 
-<section id="page-users" class="page hidden"><h1>Manajemen User</h1><div class="sub">Khusus Admin 1 / Super Admin. Pembuatan akun dilakukan melalui backend Firebase Cloud Function.</div>
-<div class="notice">Sebelum menu ini dapat membuat akun, deploy Cloud Function bernama <b>adminCreateUser</b> dan pasang Firestore Security Rules yang sesuai. Jangan membuka akses tulis users untuk semua pengguna.</div>
-<div class="panel"><form id="userForm" class="formgrid"><div><label>Nama</label><input name="name" required></div><div><label>Email akun</label><input name="email" type="email" required></div><div><label>Password awal</label><input name="password" type="password" minlength="8" required></div><div><label>Role</label><select name="role"><option value="admin_operasional">Admin Operasional</option><option value="admin1">Admin 1 / Super Admin</option></select></div><div><label>Status</label><select name="active"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div><div class="wide"><button type="submit">Buat Akun Pengguna</button></div></form><div id="userMsg" class="error"></div></div>
-<div class="panel" style="margin-top:14px"><h2>Daftar Pengguna</h2><div class="tablewrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>UID</th></tr></thead><tbody id="userRows"></tbody></table></div></div></section>
-</main></div></div>
+<div class="grid2">
+<div class="panel">
+<h2>Budget vs To Date per Modul</h2>
+<canvas id="mainChart" width="900" height="280"></canvas>
+</div>
+<div class="panel">
+<h2>Due Date Terdekat</h2>
+<div id="dueList" class="muted">Belum ada data due date.</div>
+</div>
+</div>
+
+<div class="panel" style="margin-top:14px">
+<h2>Ringkasan Modul</h2>
+<div id="moduleCards" class="cards"></div>
+</div>
+</section>
+
+<!-- LAPORAN PRODUKSI -->
+<section id="page-production" class="page hidden">
+<h1>Laporan Produksi Divisi 03</h1>
+<div class="sub">Monitoring Produksi Panen • Aktual KRM ke PKS • Restan • Curah Hujan</div>
+
+<div class="panel">
+<h2>Input Laporan Produksi Harian</h2>
+
+<form id="productionForm" class="formgrid">
+
+<div>
+<label>Divisi</label>
+<input name="division" value="03" required>
+</div>
+
+<div>
+<label>Periode</label>
+<input name="period" type="month" required>
+</div>
+
+<div>
+<label>Budget (KG/Tonase)</label>
+<input name="budgetTonase" type="number" value="800000" min="0" required>
+</div>
+
+<div>
+<label>Tanggal</label>
+<input name="date" type="date" required>
+</div>
+
+<div>
+<label>Luas HA Panen Today</label>
+<input name="haToday" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Luas HA Panen To Date</label>
+<input name="haTodate" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Jumlah HK Today</label>
+<input name="hkToday" type="number" min="0" value="0">
+</div>
+
+<div>
+<label>Jumlah HK To Date</label>
+<input name="hkTodate" type="number" min="0" value="0">
+</div>
+
+<div>
+<label>Aktual JJG Today</label>
+<input name="jjgToday" type="number" min="0" value="0">
+</div>
+
+<div>
+<label>Aktual JJG To Date</label>
+<input name="jjgTodate" type="number" min="0" value="0">
+</div>
+
+<div>
+<label>Aktual KG Today</label>
+<input name="kgToday" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Aktual KG To Date</label>
+<input name="kgTodate" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Variance Today (%)</label>
+<input name="varianceToday" type="number" step="any" value="0">
+</div>
+
+<div>
+<label>Variance To Date (%)</label>
+<input name="varianceTodate" type="number" step="any" value="0">
+</div>
+
+<div>
+<label>Output KG Today</label>
+<input name="outputToday" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Output KG To Date</label>
+<input name="outputTodate" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Restan JJG</label>
+<input name="restanJjg" type="number" min="0" value="0">
+</div>
+
+<div>
+<label>Restan KG</label>
+<input name="restanKg" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Rotasi Panen</label>
+<input name="rotasi" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Curah Hujan Today (mm)</label>
+<input name="rainToday" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Curah Hujan To Date (mm)</label>
+<input name="rainTodate" type="number" step="any" min="0" value="0">
+</div>
+
+<div class="wide">
+<label>Catatan</label>
+<textarea name="note" rows="2"></textarea>
+</div>
+
+<div class="wide">
+<button type="submit">Simpan Laporan Produksi</button>
+</div>
+
+</form>
+
+<div id="productionMsg" class="error"></div>
+</div>
+
+<div class="panel" style="margin-top:14px">
+
+<div class="production-head">
+<div>
+<h2>LAPORAN PRODUKSI</h2>
+<div class="muted">DIVISI 03 • AKTUAL PRODUKSI HARIAN</div>
+</div>
+
+<div class="production-budget">
+<b>BUDGET (KG/TONASE)</b>
+<div><strong id="productionBudgetDisplay">800.000</strong></div>
+</div>
+</div>
+
+<div class="toolbar">
+<input type="month" id="productionFilter" style="max-width:200px">
+<button type="button" class="secondary" id="productionReset">Semua Periode</button>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th rowspan="3">TANGGAL</th>
+<th colspan="2">LUAS HA PANEN</th>
+<th colspan="2">JUMLAH HK</th>
+<th colspan="4">AKTUAL KRM KE PKS</th>
+<th colspan="2">VARIANCE (%)<br>ACTUAL VS TODATE</th>
+<th colspan="2">OUTPUT (KG)</th>
+<th colspan="2">RESTAN</th>
+<th rowspan="3">ROTASI PANEN</th>
+<th colspan="2">CURAH HUJAN</th>
+<th rowspan="3">AKSI</th>
+</tr>
+
+<tr>
+<th colspan="2">HA</th>
+<th colspan="2">HK</th>
+<th colspan="2">JJG</th>
+<th colspan="2">KG</th>
+<th colspan="2">%</th>
+<th colspan="2">KG</th>
+<th colspan="2">RESTAN</th>
+<th colspan="2">MM</th>
+</tr>
+
+<tr>
+<th>TODAY</th><th>TODATE</th>
+<th>TODAY</th><th>TODATE</th>
+<th>TODAY</th><th>TODATE</th>
+<th>TODAY</th><th>TODATE</th>
+<th>TODAY</th><th>TODATE</th>
+<th>TODAY</th><th>TODATE</th>
+<th>JJG</th><th>KG</th>
+<th>TODAY</th><th>TODATE</th>
+</tr>
+</thead>
+
+<tbody id="productionRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- INPUT LAPORAN HARIAN -->
+<section id="page-report" class="page hidden">
+<h1>Input Laporan Harian</h1>
+<div class="sub">Input aktual global per pekerjaan, bukan per anggota.</div>
+
+<div class="panel">
+<form id="reportForm" class="formgrid">
+
+<div>
+<label>Tanggal</label>
+<input name="date" type="date" required>
+</div>
+
+<div>
+<label>Modul</label>
+<select name="module">
+<option>panen</option>
+<option>transportasi</option>
+<option>manuring</option>
+<option>spraying</option>
+<option>weeding</option>
+<option>pruning</option>
+</select>
+</div>
+
+<div>
+<label>Item pekerjaan</label>
+<input name="item" placeholder="Contoh: Panen TBS" required>
+</div>
+
+<div>
+<label>Blok</label>
+<input name="block" placeholder="Contoh: L36">
+</div>
+
+<div>
+<label>Jumlah / Actual</label>
+<input name="quantity" type="number" step="any" min="0" required>
+</div>
+
+<div>
+<label>Satuan</label>
+<input name="unit" placeholder="ton / ha / pokok / JJG" required>
+</div>
+
+<div>
+<label>HK</label>
+<input name="hk" type="number" step="1" min="0" value="0">
+</div>
+
+<div>
+<label>Tonase (opsional)</label>
+<input name="tonase" type="number" step="any" min="0">
+</div>
+
+<div>
+<label>JJG (opsional)</label>
+<input name="jjg" type="number" step="1" min="0">
+</div>
+
+<div class="wide">
+<label>Catatan</label>
+<textarea name="note" rows="2"></textarea>
+</div>
+
+<div class="wide">
+<button type="submit">Simpan Laporan</button>
+</div>
+</form>
+<div id="reportMsg" class="error"></div>
+</div>
+</section>
+
+<!-- MASTER BUDGET -->
+<section id="page-budget" class="page hidden">
+<h1>Master Budget & Due Date</h1>
+<div class="sub">Simpan target budget, HK, material, periode, dan tanggal penyelesaian.</div>
+
+<div class="panel">
+<form id="budgetForm" class="formgrid">
+
+<div>
+<label>Modul</label>
+<select name="module">
+<option>panen</option>
+<option>transportasi</option>
+<option>manuring</option>
+<option>spraying</option>
+<option>weeding</option>
+<option>pruning</option>
+</select>
+</div>
+
+<div>
+<label>Nama pekerjaan / item</label>
+<input name="item" required>
+</div>
+
+<div>
+<label>Budget kuantitas</label>
+<input name="budgetQty" type="number" step="any" min="0" required>
+</div>
+
+<div>
+<label>Satuan</label>
+<input name="budgetUnit" placeholder="ton / ha / pokok" required>
+</div>
+
+<div>
+<label>Budget HK</label>
+<input name="budgetHK" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Budget material</label>
+<input name="budgetMaterial" type="number" step="any" min="0" value="0">
+</div>
+
+<div>
+<label>Periode / Tahun</label>
+<input name="period" value="2026">
+</div>
+
+<div>
+<label>Due Date / Target selesai</label>
+<input name="dueDate" type="date">
+</div>
+
+<div>
+<label>Blok (opsional)</label>
+<input name="block">
+</div>
+
+<div class="wide">
+<label>Catatan</label>
+<textarea name="note" rows="2"></textarea>
+</div>
+
+<div class="wide">
+<button type="submit">Simpan Budget</button>
+<button type="button" class="secondary hidden" id="cancelBudgetEdit">Batal Edit</button>
+</div>
+</form>
+
+<div id="budgetMsg" class="error"></div>
+</div>
+
+<div class="panel" style="margin-top:14px">
+<h2>Daftar Budget</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Modul</th><th>Item</th><th>Budget</th>
+<th>HK</th><th>Due Date</th><th>Periode</th><th>Aksi</th>
+</tr>
+</thead>
+<tbody id="budgetRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- RIWAYAT -->
+<section id="page-history" class="page hidden">
+<h1>Riwayat Laporan</h1>
+<div class="sub">Seluruh input aktual yang tersimpan di daily_reports.</div>
+
+<div class="panel">
+<div class="toolbar">
+<input id="historyFilter" placeholder="Cari modul, item, atau blok...">
+</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Tanggal</th><th>Modul</th><th>Item</th><th>Blok</th>
+<th>Actual</th><th>HK</th><th>Catatan</th><th>Aksi</th>
+</tr>
+</thead>
+<tbody id="historyRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- MATERIAL -->
+<section id="page-materials" class="page hidden">
+<h1>Material & Stok</h1>
+<div class="sub">Pencatatan pemakaian material dan pergerakan stok.</div>
+
+<div class="grid2">
+
+<div class="panel">
+<h2>Input Pemakaian Material</h2>
+<form id="materialForm" class="formgrid">
+
+<div><label>Tanggal</label><input name="date" type="date" required></div>
+<div><label>Modul</label>
+<select name="module">
+<option>manuring</option><option>spraying</option>
+<option>weeding</option><option>pruning</option>
+</select>
+</div>
+<div><label>Blok</label><input name="block"></div>
+<div><label>Nama material</label><input name="materialName" required></div>
+<div><label>Jumlah</label><input name="quantity" type="number" step="any" required></div>
+<div><label>Satuan</label><input name="unit" placeholder="kg / liter" required></div>
+<div class="wide"><label>Catatan</label><input name="note"></div>
+<div class="wide"><button>Simpan Pemakaian</button></div>
+
+</form>
+<div id="materialMsg" class="error"></div>
+</div>
+
+<div class="panel">
+<h2>Pergerakan Stok</h2>
+<form id="stockForm" class="formgrid">
+
+<div><label>Tanggal</label><input name="date" type="date" required></div>
+<div><label>Material</label><input name="materialName" required></div>
+<div><label>Jenis</label>
+<select name="movementType">
+<option>IN</option><option>OUT</option><option>ADJUSTMENT</option>
+</select>
+</div>
+<div><label>Jumlah</label><input name="quantity" type="number" step="any" required></div>
+<div><label>Satuan</label><input name="unit" required></div>
+<div><label>Referensi</label><input name="reference"></div>
+<div class="wide"><button>Simpan Pergerakan</button></div>
+
+</form>
+<div id="stockMsg" class="error"></div>
+</div>
+
+</div>
+
+<div class="panel" style="margin-top:14px">
+<h2>Riwayat Pemakaian Material</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Tanggal</th><th>Modul</th><th>Blok</th><th>Material</th><th>Jumlah</th><th>Aksi</th></tr>
+</thead>
+<tbody id="materialRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- REKAP -->
+<section id="page-summary" class="page hidden">
+<h1>Rekap To Date</h1>
+<div class="sub">Rekap berdasarkan modul, item, dan satuan.</div>
+
+<div class="panel">
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Modul</th><th>Item</th><th>Budget</th>
+<th>Actual / To Date</th><th>Sisa</th><th>Progress</th>
+</tr>
+</thead>
+<tbody id="summaryRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- RENCANA -->
+<section id="page-plans" class="page hidden">
+<h1>Rencana Kerja Berikutnya</h1>
+<div class="sub">Rencana kerja gabungan untuk tanggal berikutnya.</div>
+
+<div class="panel">
+<form id="planForm" class="formgrid">
+
+<div><label>Tanggal rencana</label><input name="date" type="date" required></div>
+
+<div><label>Jenis pekerjaan</label>
+<select name="module">
+<option>panen</option><option>transportasi</option>
+<option>manuring</option><option>spraying</option>
+<option>weeding</option><option>pruning</option>
+</select>
+</div>
+
+<div><label>Item pekerjaan</label><input name="item" required></div>
+<div><label>Blok</label><input name="block"></div>
+<div><label>Target</label><input name="target" type="number" step="any"></div>
+<div><label>Satuan</label><input name="unit"></div>
+<div class="wide"><label>Catatan</label><input name="note"></div>
+
+<div class="wide">
+<button>Simpan Rencana</button>
+<button type="button" class="secondary hidden" id="cancelPlanEdit">Batal Edit</button>
+</div>
+
+</form>
+
+<div id="planMsg" class="error"></div>
+
+<div class="tablewrap" style="margin-top:14px">
+<table>
+<thead>
+<tr><th>Tanggal</th><th>Modul</th><th>Item</th><th>Blok</th><th>Target</th><th>Aksi</th></tr>
+</thead>
+<tbody id="planRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- MANAJEMEN USER -->
+<section id="page-users" class="page hidden">
+<h1>Manajemen User</h1>
+<div class="sub">Khusus Admin 1 / Super Admin. Pembuatan akun dilakukan melalui backend Firebase Cloud Function.</div>
+
+<div class="notice">
+Sebelum menu ini dapat membuat akun, deploy Cloud Function bernama <b>adminCreateUser</b> dan pasang Firestore Security Rules yang sesuai. Jangan membuka akses tulis users untuk semua pengguna.
+</div>
+
+<div class="panel">
+<form id="userForm" class="formgrid">
+
+<div><label>Nama</label><input name="name" required></div>
+<div><label>Email akun</label><input name="email" type="email" required></div>
+<div><label>Password awal</label><input name="password" type="password" minlength="8" required></div>
+
+<div><label>Role</label>
+<select name="role">
+<option value="admin_operasional">Admin Operasional</option>
+<option value="admin1">Admin 1 / Super Admin</option>
+</select>
+</div>
+
+<div><label>Status</label>
+<select name="active">
+<option value="true">Aktif</option>
+<option value="false">Nonaktif</option>
+</select>
+</div>
+
+<div class="wide"><button type="submit">Buat Akun Pengguna</button></div>
+</form>
+<div id="userMsg" class="error"></div>
+</div>
+
+<div class="panel" style="margin-top:14px">
+<h2>Daftar Pengguna</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>UID</th></tr>
+</thead>
+<tbody id="userRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
 
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import {getFirestore,collection,addDoc,onSnapshot,serverTimestamp,doc,getDoc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-functions.js";
-const firebaseConfig={apiKey:"AIzaSyA3dzXPkWcGndG4qCtajrVnwYUK-fXH-90",authDomain:"e-budget-a4a60.firebaseapp.com",projectId:"e-budget-a4a60",storageBucket:"e-budget-a4a60.firebasestorage.app",messagingSenderId:"972344459956",appId:"1:972344459956:web:f560c404bab30b32bc0de1",measurementId:"G-892WGT6ZFR"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app);
-const $=id=>document.getElementById(id),names=["panen","transportasi","manuring","spraying","weeding","pruning"];
-let budgets=[],reports=[],materials=[],plans=[],users=[],currentUser=null,profile=null,unsub=[],editingBudget=null,editingPlan=null;
-const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-document.querySelectorAll('input[type="date"]').forEach(x=>x.value=today());
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function num(v){return Number(v||0)||0}function fmt(v){return num(v).toLocaleString("id-ID",{maximumFractionDigits:2})}
-function setMsg(id,msg,ok=false){$(id).textContent=msg;$(id).style.color=ok?"#176b45":"#b42318"}
-function isSuper(){return ["admin1","super_admin","superadmin"].includes(String(profile?.role||"").toLowerCase())}
-function showPage(p){if(p==="users"&&!isSuper())return;document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("page-"+p).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p))}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginError").textContent="Memeriksa akun...";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(err){$("loginError").textContent="Login gagal: "+err.code+" — "+err.message}});
-$("logout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async user=>{
- if(!user){$("loginView").style.display="grid";$("app").style.display="none";unsub.forEach(f=>f());unsub=[];return}
- currentUser=user;
- try{const us=await getDoc(doc(db,"users",user.uid));if(!us.exists()){await signOut(auth);$("loginError").textContent="Akun belum memiliki dokumen users/{UID}.";return}
- profile=us.data();if(profile.active===false){await signOut(auth);$("loginError").textContent="Akun dinonaktifkan.";return}
- $("who").textContent=(profile.name||user.email)+" • "+(profile.role||"user");$("usersNav").classList.toggle("hidden",!isSuper());
- $("loginView").style.display="none";$("app").style.display="block";startData();
- }catch(err){$("loginView").style.display="grid";$("app").style.display="none";$("loginError").textContent="Gagal membaca profil: "+err.code+" — "+err.message;await signOut(auth)}
+
+import {
+getAuth,signInWithEmailAndPassword,
+onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+getFirestore,collection,addDoc,onSnapshot,
+serverTimestamp,doc,getDoc,updateDoc,deleteDoc
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+import {
+getFunctions,httpsCallable
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-functions.js";
+
+
+const firebaseConfig={
+apiKey:"AIzaSyA3dzXPkWcGndG4qCtajrVnwYUK-fXH-90",
+authDomain:"e-budget-a4a60.firebaseapp.com",
+projectId:"e-budget-a4a60",
+storageBucket:"e-budget-a4a60.firebasestorage.app",
+messagingSenderId:"972344459956",
+appId:"1:972344459956:web:f560c404bab30b32bc0de1",
+measurementId:"G-892WGT6ZFR"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const functions=getFunctions(app);
+
+const $=id=>document.getElementById(id);
+
+const names=["panen","transportasi","manuring","spraying","weeding","pruning"];
+
+let budgets=[];
+let reports=[];
+let materials=[];
+let plans=[];
+let users=[];
+let productionReports=[];
+
+let currentUser=null;
+let profile=null;
+let unsub=[];
+let editingBudget=null;
+let editingPlan=null;
+
+
+const today=()=>{
+const d=new Date();
+return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+
+document.querySelectorAll('input[type="date"]').forEach(x=>{
+x.value=today();
 });
-function listen(col,cb){const fn=onSnapshot(collection(db,col),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>console.error("Firestore "+col,e));unsub.push(fn)}
-function startData(){unsub.forEach(f=>f());unsub=[];listen("budgets",v=>{budgets=v;render()});listen("daily_reports",v=>{reports=v;render()});listen("material_usage",v=>{materials=v;render()});listen("next_day_plans",v=>{plans=v;render()});if(isSuper())listen("users",v=>{users=v;renderUsers()})}
-function reportActual(b){return reports.filter(r=>(r.module||"").toLowerCase()===(b.module||"").toLowerCase()&&(r.item||r.itemName||"").toLowerCase()===(b.item||b.itemName||"").toLowerCase()&&(!b.block||!r.block||r.block===b.block)).reduce((s,r)=>s+num(r.quantity??r.tonase??r.ha??r.jjg),0)}
-function actions(col,id){return `<button class="small danger" data-delete="${col}" data-id="${esc(id)}">Hapus</button>`}
-function render(){
- const sumB=budgets.reduce((s,b)=>s+num(b.budgetQty),0),sumTD=reports.reduce((s,r)=>s+num(r.quantity??r.tonase??r.ha??r.jjg),0),sumToday=reports.filter(r=>r.date===today()).reduce((s,r)=>s+num(r.quantity??r.tonase??r.ha??r.jjg),0);
- $("kBudget").textContent=fmt(sumB);$("kTodate").textContent=fmt(sumTD);$("kActual").textContent=fmt(sumToday);$("kRemain").textContent=fmt(sumB-sumTD);
- $("budgetRows").innerHTML=budgets.map(b=>`<tr><td>${esc(b.module)}</td><td>${esc(b.item||b.itemName)}</td><td>${fmt(b.budgetQty)} ${esc(b.budgetUnit||"")}</td><td>${fmt(b.budgetHK)}</td><td>${esc(b.dueDate||"-")}</td><td>${esc(b.period||"-")}</td><td><button class="small secondary" data-edit-budget="${esc(b.id)}">Edit</button>${actions("budgets",b.id)}</td></tr>`).join("");
- $("historyRows").innerHTML=reports.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.module)}</td><td>${esc(r.item||r.itemName)}</td><td>${esc(r.block)}</td><td>${fmt(r.quantity)} ${esc(r.unit||"")}</td><td>${fmt(r.hk)}</td><td>${esc(r.note)}</td><td>${actions("daily_reports",r.id)}</td></tr>`).join("");
- $("materialRows").innerHTML=materials.map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.module)}</td><td>${esc(m.block)}</td><td>${esc(m.materialName)}</td><td>${fmt(m.quantity)} ${esc(m.unit)}</td><td>${actions("material_usage",m.id)}</td></tr>`).join("");
- $("planRows").innerHTML=plans.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.module)}</td><td>${esc(p.item)}</td><td>${esc(p.block)}</td><td>${fmt(p.target)} ${esc(p.unit)}</td><td><button class="small secondary" data-edit-plan="${esc(p.id)}">Edit</button>${actions("next_day_plans",p.id)}</td></tr>`).join("");
- $("summaryRows").innerHTML=budgets.map(b=>{let a=reportActual(b),q=num(b.budgetQty),p=q?Math.min(100,a/q*100):0;return `<tr><td>${esc(b.module)}</td><td>${esc(b.item||b.itemName)}</td><td>${fmt(q)} ${esc(b.budgetUnit||"")}</td><td>${fmt(a)} ${esc(b.budgetUnit||"")}</td><td>${fmt(q-a)} ${esc(b.budgetUnit||"")}</td><td><div class="progress"><span style="width:${p}%"></span></div>${p.toFixed(1)}%</td></tr>`}).join("");
- const mods=names.map(m=>{let bs=budgets.filter(b=>b.module===m),rs=reports.filter(r=>r.module===m);return {m,b:bs.reduce((s,x)=>s+num(x.budgetQty),0),a:rs.reduce((s,x)=>s+num(x.quantity??x.tonase??x.ha??x.jjg),0)}});
- $("moduleCards").innerHTML=mods.map(x=>`<div class="card kpi"><div class="k">${esc(x.m.toUpperCase())}</div><div class="v">${fmt(x.a)}</div><div class="hint">To Date • Budget ${fmt(x.b)}</div></div>`).join("");
- const due=budgets.filter(b=>b.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,8);
- $("dueList").innerHTML=due.length?due.map(b=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${esc(b.item||b.itemName)}</b><div class="muted">${esc(b.module)} • ${esc(b.dueDate)} • Budget ${fmt(b.budgetQty)} ${esc(b.budgetUnit)}</div></div>`).join(""):"Belum ada due date pada master budget.";drawChart(mods)
+
+document.querySelectorAll('input[type="month"]').forEach(x=>{
+x.value=today().slice(0,7);
+});
+
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
 }
-function drawChart(data){const c=$("mainChart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);const max=Math.max(1,...data.flatMap(x=>[x.b,x.a]));const step=w/data.length;data.forEach((x,i)=>{let x0=i*step+step*.2,bh=x.b/max*(h-55),ah=x.a/max*(h-55);ctx.fillStyle="#176b45";ctx.fillRect(x0,h-35-bh,step*.25,bh);ctx.fillStyle="#e0a33b";ctx.fillRect(x0+step*.29,h-35-ah,step*.25,ah);ctx.fillStyle="#53645a";ctx.font="14px Arial";ctx.textAlign="center";ctx.fillText(x.m.slice(0,5),x0+step*.27,h-12)});ctx.fillStyle="#176b45";ctx.fillRect(12,8,12,12);ctx.fillStyle="#334";ctx.textAlign="left";ctx.fillText("Budget",30,19);ctx.fillStyle="#e0a33b";ctx.fillRect(100,8,12,12);ctx.fillStyle="#334";ctx.fillText("To Date",118,19)}
-function formData(f){return Object.fromEntries(new FormData(f).entries())}
-async function save(form,col,transform,msgId){const d=formData(form);try{await addDoc(collection(db,col),{...transform(d),createdAt:serverTimestamp(),createdBy:currentUser.uid,createdByEmail:currentUser.email||""});setMsg(msgId,"Berhasil disimpan ke "+col,true);form.reset();form.querySelectorAll('input[type="date"]').forEach(x=>x.value=today())}catch(e){setMsg(msgId,"Gagal menyimpan: "+e.code+" — "+e.message)}}
-async function removeRecord(col,id){if(!confirm("Yakin ingin menghapus data ini?"))return;try{await deleteDoc(doc(db,col,id))}catch(e){alert("Gagal menghapus: "+e.code+" — "+e.message)}}
-document.addEventListener("click",async e=>{
- const del=e.target.closest("[data-delete]");if(del){await removeRecord(del.dataset.delete,del.dataset.id);return}
- const eb=e.target.closest("[data-edit-budget]");if(eb){const b=budgets.find(x=>x.id===eb.dataset.editBudget);if(!b)return;editingBudget=b.id;for(const [k,v] of Object.entries({module:b.module,item:b.item||b.itemName,budgetQty:b.budgetQty,budgetUnit:b.budgetUnit,budgetHK:b.budgetHK,budgetMaterial:b.budgetMaterial,period:b.period,dueDate:b.dueDate,block:b.block,note:b.note}))$("budgetForm").elements[k].value=v??"";$("budgetForm").querySelector('button[type="submit"]').textContent="Update Budget";$("cancelBudgetEdit").classList.remove("hidden");showPage("budget");return}
- const ep=e.target.closest("[data-edit-plan]");if(ep){const p=plans.find(x=>x.id===ep.dataset.editPlan);if(!p)return;editingPlan=p.id;for(const [k,v] of Object.entries({date:p.date,module:p.module,item:p.item,block:p.block,target:p.target,unit:p.unit,note:p.note}))$("planForm").elements[k].value=v??"";$("planForm").querySelector('button[type="submit"]').textContent="Update Rencana";$("cancelPlanEdit").classList.remove("hidden");showPage("plans")}
+
+function num(v){
+return Number(v||0)||0;
+}
+
+function fmt(v){
+return num(v).toLocaleString("id-ID",{maximumFractionDigits:2});
+}
+
+function setMsg(id,msg,ok=false){
+$(id).textContent=msg;
+$(id).style.color=ok?"#176b45":"#b42318";
+}
+
+function isSuper(){
+return ["admin1","super_admin","superadmin"].includes(
+String(profile?.role||"").toLowerCase()
+);
+}
+
+
+/* NAVIGASI */
+
+function showPage(p){
+
+if(p==="users"&&!isSuper())return;
+
+document.querySelectorAll(".page").forEach(x=>{
+x.classList.add("hidden");
 });
-$("cancelBudgetEdit").onclick=()=>{editingBudget=null;$("budgetForm").reset();$("budgetForm").querySelector('button[type="submit"]').textContent="Simpan Budget";$("cancelBudgetEdit").classList.add("hidden")};
-$("cancelPlanEdit").onclick=()=>{editingPlan=null;$("planForm").reset();$("planForm").querySelector('button[type="submit"]').textContent="Simpan Rencana";$("cancelPlanEdit").classList.add("hidden")};
-$("reportForm").onsubmit=e=>{e.preventDefault();save(e.target,"daily_reports",d=>({...d,quantity:num(d.quantity),hk:num(d.hk),tonase:num(d.tonase),jjg:num(d.jjg)}),"reportMsg")};
-$("budgetForm").onsubmit=async e=>{e.preventDefault();const f=e.target,d=formData(f),data={...d,budgetQty:num(d.budgetQty),budgetHK:num(d.budgetHK),budgetMaterial:num(d.budgetMaterial),period:d.period||"2026",active:true,updatedAt:serverTimestamp()};try{if(editingBudget)await updateDoc(doc(db,"budgets",editingBudget),data);else await addDoc(collection(db,"budgets"),{...data,createdAt:serverTimestamp(),createdBy:currentUser.uid});setMsg("budgetMsg","Budget berhasil disimpan.",true);f.reset();editingBudget=null;$("cancelBudgetEdit").classList.add("hidden");f.querySelector('button[type="submit"]').textContent="Simpan Budget"}catch(err){setMsg("budgetMsg","Gagal: "+err.code+" — "+err.message)}};
-$("materialForm").onsubmit=e=>{e.preventDefault();save(e.target,"material_usage",d=>({...d,quantity:num(d.quantity)}),"materialMsg")};
-$("stockForm").onsubmit=e=>{e.preventDefault();save(e.target,"stock_movements",d=>({...d,quantity:num(d.quantity)}),"stockMsg")};
-$("planForm").onsubmit=async e=>{e.preventDefault();const f=e.target,d=formData(f),data={...d,target:num(d.target),updatedAt:serverTimestamp()};try{if(editingPlan)await updateDoc(doc(db,"next_day_plans",editingPlan),data);else await addDoc(collection(db,"next_day_plans"),{...data,createdAt:serverTimestamp(),createdBy:currentUser.uid});setMsg("planMsg","Rencana berhasil disimpan.",true);f.reset();f.querySelectorAll('input[type="date"]').forEach(x=>x.value=today());editingPlan=null;$("cancelPlanEdit").classList.add("hidden");f.querySelector('button[type="submit"]').textContent="Simpan Rencana"}catch(err){setMsg("planMsg","Gagal: "+err.code+" — "+err.message)}};
-$("historyFilter").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#historyRows tr").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?"":"none")});
-function renderUsers(){$("userRows").innerHTML=users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${u.active===false?"Nonaktif":"Aktif"}</td><td><small>${esc(u.id)}</small></td></tr>`).join("")}
-$("userForm").onsubmit=async e=>{e.preventDefault();if(!isSuper()){setMsg("userMsg","Akses ditolak.");return}const d=formData(e.target);try{const create=httpsCallable(functions,"adminCreateUser");const result=await create({name:d.name,email:d.email,password:d.password,role:d.role,active:d.active==="true"});setMsg("userMsg","Akun berhasil dibuat. UID: "+(result.data?.uid||""),true);e.target.reset()}catch(err){setMsg("userMsg","Gagal membuat akun: "+(err.code||"") +" — "+err.message)}};
-</script></body></html>
+
+$("page-"+p).classList.remove("hidden");
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.classList.toggle("active",b.dataset.page===p);
+});
+
+if(p==="production")renderProduction();
+}
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+
+/* LOGIN */
+
+$("loginForm").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+$("loginError").textContent="Memeriksa akun...";
+
+try{
+
+await signInWithEmailAndPassword(
+auth,
+$("email").value.trim(),
+$("password").value
+);
+
+}catch(err){
+
+$("loginError").textContent=
+"Login gagal: "+err.code+" — "+err.message;
+
+}
+
+});
+
+$("logout").onclick=()=>signOut(auth);
+
+
+/* AUTH */
+
+onAuthStateChanged(auth,async user=>{
+
+if(!user){
+
+$("loginView").style.display="grid";
+$("app").style.display="none";
+
+unsub.forEach(f=>f());
+unsub=[];
+
+return;
+}
+
+currentUser=user;
+
+try{
+
+const us=await getDoc(doc(db,"users",user.uid));
+
+if(!us.exists()){
+
+await signOut(auth);
+
+$("loginError").textContent=
+"Akun belum memiliki dokumen users/{UID}.";
+
+return;
+}
+
+profile=us.data();
+
+if(profile.active===false){
+
+await signOut(auth);
+
+$("loginError").textContent="Akun dinonaktifkan.";
+
+return;
+}
+
+$("who").textContent=
+(profile.name||user.email)+" • "+(profile.role||"user");
+
+$("usersNav").classList.toggle("hidden",!isSuper());
+
+$("loginView").style.display="none";
+$("app").style.display="block";
+
+startData();
+
+}catch(err){
+
+$("loginView").style.display="grid";
+$("app").style.display="none";
+
+$("loginError").textContent=
+"Gagal membaca profil: "+err.code+" — "+err.message;
+
+await signOut(auth);
+
+}
+
+});
+
+
+/* FIRESTORE LISTENER */
+
+function listen(col,cb){
+
+const fn=onSnapshot(
+collection(db,col),
+s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),
+e=>console.error("Firestore "+col,e)
+);
+
+unsub.push(fn);
+
+}
+
+
+function startData(){
+
+unsub.forEach(f=>f());
+unsub=[];
+
+listen("budgets",v=>{
+budgets=v;
+render();
+});
+
+listen("daily_reports",v=>{
+reports=v;
+render();
+});
+
+listen("material_usage",v=>{
+materials=v;
+render();
+});
+
+listen("next_day_plans",v=>{
+plans=v;
+render();
+});
+
+/* COLLECTION LAPORAN PRODUKSI BARU */
+
+listen("production_reports",v=>{
+productionReports=v;
+renderProduction();
+});
+
+if(isSuper()){
+
+listen("users",v=>{
+users=v;
+renderUsers();
+});
+
+}
+
+}
+
+
+/* HITUNG ACTUAL BUDGET */
+
+function reportActual(b){
+
+return reports.filter(r=>
+(r.module||"").toLowerCase()===(b.module||"").toLowerCase()&&
+(r.item||r.itemName||"").toLowerCase()===(b.item||b.itemName||"").toLowerCase()&&
+(!b.block||!r.block||r.block===b.block)
+).reduce((s,r)=>
+s+num(r.quantity??r.tonase??r.ha??r.jjg),0);
+
+}
+
+
+function actions(col,id){
+
+return `<button class="small danger" data-delete="${esc(col)}" data-id="${esc(id)}">Hapus</button>`;
+
+}
+
+
+/* RENDER DASHBOARD DAN DATA LAMA */
+
+function render(){
+
+const sumB=budgets.reduce((s,b)=>s+num(b.budgetQty),0);
+
+const sumTD=reports.reduce((s,r)=>
+s+num(r.quantity??r.tonase??r.ha??r.jjg),0);
+
+const sumToday=reports.filter(r=>r.date===today()).reduce((s,r)=>
+s+num(r.quantity??r.tonase??r.ha??r.jjg),0);
+
+
+$("kBudget").textContent=fmt(sumB);
+$("kTodate").textContent=fmt(sumTD);
+$("kActual").textContent=fmt(sumToday);
+$("kRemain").textContent=fmt(sumB-sumTD);
+
+
+/* MASTER BUDGET */
+
+$("budgetRows").innerHTML=budgets.map(b=>`
+
+<tr>
+<td>${esc(b.module)}</td>
+<td>${esc(b.item||b.itemName)}</td>
+<td>${fmt(b.budgetQty)} ${esc(b.budgetUnit||"")}</td>
+<td>${fmt(b.budgetHK)}</td>
+<td>${esc(b.dueDate||"-")}</td>
+<td>${esc(b.period||"-")}</td>
+<td>
+<button class="small secondary" data-edit-budget="${esc(b.id)}">Edit</button>
+${actions("budgets",b.id)}
+</td>
+</tr>
+
+`).join("");
+
+
+/* RIWAYAT LAPORAN */
+
+$("historyRows").innerHTML=reports.slice()
+.sort((a,b)=>(b.date||"").localeCompare(a.date||""))
+.map(r=>`
+
+<tr>
+<td>${esc(r.date)}</td>
+<td>${esc(r.module)}</td>
+<td>${esc(r.item||r.itemName)}</td>
+<td>${esc(r.block)}</td>
+<td>${fmt(r.quantity)} ${esc(r.unit||"")}</td>
+<td>${fmt(r.hk)}</td>
+<td>${esc(r.note)}</td>
+<td>${actions("daily_reports",r.id)}</td>
+</tr>
+
+`).join("");
+
+
+/* MATERIAL */
+
+$("materialRows").innerHTML=materials.map(m=>`
+
+<tr>
+<td>${esc(m.date)}</td>
+<td>${esc(m.module)}</td>
+<td>${esc(m.block)}</td>
+<td>${esc(m.materialName)}</td>
+<td>${fmt(m.quantity)} ${esc(m.unit)}</td>
+<td>${actions("material_usage",m.id)}</td>
+</tr>
+
+`).join("");
+
+
+/* RENCANA */
+
+$("planRows").innerHTML=plans.slice()
+.sort((a,b)=>(a.date||"").localeCompare(b.date||""))
+.map(p=>`
+
+<tr>
+<td>${esc(p.date)}</td>
+<td>${esc(p.module)}</td>
+<td>${esc(p.item)}</td>
+<td>${esc(p.block)}</td>
+<td>${fmt(p.target)} ${esc(p.unit)}</td>
+<td>
+<button class="small secondary" data-edit-plan="${esc(p.id)}">Edit</button>
+${actions("next_day_plans",p.id)}
+</td>
+</tr>
+
+`).join("");
+
+
+/* REKAP TO DATE */
+
+$("summaryRows").innerHTML=budgets.map(b=>{
+
+let a=reportActual(b);
+let q=num(b.budgetQty);
+let p=q?Math.min(100,a/q*100):0;
+
+return `
+
+<tr>
+<td>${esc(b.module)}</td>
+<td>${esc(b.item||b.itemName)}</td>
+<td>${fmt(q)} ${esc(b.budgetUnit||"")}</td>
+<td>${fmt(a)} ${esc(b.budgetUnit||"")}</td>
+<td>${fmt(q-a)} ${esc(b.budgetUnit||"")}</td>
+<td>
+<div class="progress"><span style="width:${p}%"></span></div>
+${p.toFixed(1)}%
+</td>
+</tr>
+
+`;
+
+}).join("");
+
+
+/* MODUL */
+
+const mods=names.map(m=>{
+
+let bs=budgets.filter(b=>b.module===m);
+let rs=reports.filter(r=>r.module===m);
+
+return {
+m,
+b:bs.reduce((s,x)=>s+num(x.budgetQty),0),
+a:rs.reduce((s,x)=>s+num(x.quantity??x.tonase??x.ha??x.jjg),0)
+};
+
+});
+
+
+$("moduleCards").innerHTML=mods.map(x=>`
+
+<div class="card kpi">
+<div class="k">${esc(x.m.toUpperCase())}</div>
+<div class="v">${fmt(x.a)}</div>
+<div class="hint">To Date • Budget ${fmt(x.b)}</div>
+</div>
+
+`).join("");
+
+
+/* DUE DATE */
+
+const due=budgets.filter(b=>b.dueDate)
+.sort((a,b)=>a.dueDate.localeCompare(b.dueDate))
+.slice(0,8);
+
+$("dueList").innerHTML=due.length
+?due.map(b=>`
+
+<div style="padding:9px 0;border-bottom:1px solid var(--line)">
+<b>${esc(b.item||b.itemName)}</b>
+<div class="muted">
+${esc(b.module)} • ${esc(b.dueDate)} • Budget ${fmt(b.budgetQty)} ${esc(b.budgetUnit)}
+</div>
+</div>
+
+`).join("")
+:"Belum ada due date pada master budget.";
+
+drawChart(mods);
+
+}
+
+
+/* GRAFIK DASHBOARD */
+
+function drawChart(data){
+
+const c=$("mainChart");
+const ctx=c.getContext("2d");
+const w=c.width,h=c.height;
+
+ctx.clearRect(0,0,w,h);
+
+const max=Math.max(1,...data.flatMap(x=>[x.b,x.a]));
+const step=w/data.length;
+
+data.forEach((x,i)=>{
+
+let x0=i*step+step*.2;
+let bh=x.b/max*(h-55);
+let ah=x.a/max*(h-55);
+
+ctx.fillStyle="#176b45";
+ctx.fillRect(x0,h-35-bh,step*.25,bh);
+
+ctx.fillStyle="#e0a33b";
+ctx.fillRect(x0+step*.29,h-35-ah,step*.25,ah);
+
+ctx.fillStyle="#53645a";
+ctx.font="14px Arial";
+ctx.textAlign="center";
+ctx.fillText(x.m.slice(0,5),x0+step*.27,h-12);
+
+});
+
+ctx.fillStyle="#176b45";
+ctx.fillRect(12,8,12,12);
+
+ctx.fillStyle="#334";
+ctx.textAlign="left";
+ctx.fillText("Budget",30,19);
+
+ctx.fillStyle="#e0a33b";
+ctx.fillRect(100,8,12,12);
+
+ctx.fillStyle="#334";
+ctx.fillText("To Date",118,19);
+
+}
+
+
+/* LAPORAN PRODUKSI */
+
+function renderProduction(){
+
+const filter=$("productionFilter").value;
+
+let data=productionReports.slice();
+
+if(filter){
+data=data.filter(x=>(x.period||"")===filter);
+}
+
+data.sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+
+const budget=data.length
+?num(data[data.length-1].budgetTonase)
+:800000;
+
+$("productionBudgetDisplay").textContent=fmt(budget);
+
+$("productionRows").innerHTML=data.map(p=>`
+
+<tr>
+
+<td>${esc(p.date)}</td>
+
+<td>${fmt(p.haToday)}</td>
+<td>${fmt(p.haTodate)}</td>
+
+<td>${fmt(p.hkToday)}</td>
+<td>${fmt(p.hkTodate)}</td>
+
+<td>${fmt(p.jjgToday)}</td>
+<td>${fmt(p.jjgTodate)}</td>
+
+<td>${fmt(p.kgToday)}</td>
+<td>${fmt(p.kgTodate)}</td>
+
+<td>${fmt(p.varianceToday)}%</td>
+<td>${fmt(p.varianceTodate)}%</td>
+
+<td>${fmt(p.outputToday)}</td>
+<td>${fmt(p.outputTodate)}</td>
+
+<td>${fmt(p.restanJjg)}</td>
+<td>${fmt(p.restanKg)}</td>
+
+<td>${fmt(p.rotasi)}</td>
+
+<td>${fmt(p.rainToday)}</td>
+<td>${fmt(p.rainTodate)}</td>
+
+<td>${actions("production_reports",p.id)}</td>
+
+</tr>
+
+`).join("")||`
+
+<tr>
+<td colspan="19" style="text-align:center;padding:25px">
+Belum ada laporan produksi.
+</td>
+</tr>
+
+`;
+
+}
+
+
+/* SIMPAN LAPORAN PRODUKSI */
+
+$("productionForm").onsubmit=async e=>{
+
+e.preventDefault();
+
+const f=e.target;
+const d=Object.fromEntries(new FormData(f).entries());
+
+const fields=[
+"haToday","haTodate",
+"hkToday","hkTodate",
+"jjgToday","jjgTodate",
+"kgToday","kgTodate",
+"varianceToday","varianceTodate",
+"outputToday","outputTodate",
+"restanJjg","restanKg",
+"rotasi","rainToday","rainTodate"
+];
+
+const data={
+
+division:String(d.division),
+period:d.period,
+date:d.date,
+budgetTonase:num(d.budgetTonase),
+
+note:d.note||"",
+
+createdBy:currentUser.uid,
+createdByEmail:currentUser.email||"",
+createdAt:serverTimestamp()
+
+};
+
+fields.forEach(k=>{
+data[k]=num(d[k]);
+});
+
+try{
+
+await addDoc(collection(db,"production_reports"),data);
+
+setMsg(
+"productionMsg",
+"Laporan produksi berhasil disimpan.",
+true
+);
+
+f.reset();
+
+f.elements.date.value=today();
+f.elements.division.value="03";
+f.elements.budgetTonase.value="800000";
+f.elements.period.value=today().slice(0,7);
+
+}catch(err){
+
+setMsg(
+"productionMsg",
+"Gagal menyimpan: "+err.code+" — "+err.message
+);
+
+}
+
+};
+
+
+$("productionFilter").addEventListener("change",renderProduction);
+
+$("productionReset").onclick=()=>{
+$("productionFilter").value="";
+renderProduction();
+};
+
+
+/* FORM DATA UMUM */
+
+function formData(f){
+return Object.fromEntries(new FormData(f).entries());
+}
+
+
+async function save(form,col,transform,msgId){
+
+const d=formData(form);
+
+try{
+
+await addDoc(collection(db,col),{
+
+...transform(d),
+
+createdAt:serverTimestamp(),
+createdBy:currentUser.uid,
+createdByEmail:currentUser.email||""
+
+});
+
+setMsg(msgId,"Berhasil disimpan ke "+col,true);
+
+form.reset();
+
+form.querySelectorAll('input[type="date"]').forEach(x=>{
+x.value=today();
+});
+
+}catch(e){
+
+setMsg(msgId,"Gagal menyimpan: "+e.code+" — "+e.message);
+
+}
+
+}
+
+
+/* HAPUS DATA */
+
+async function removeRecord(col,id){
+
+if(!confirm("Yakin ingin menghapus data ini?"))return;
+
+try{
+
+await deleteDoc(doc(db,col,id));
+
+}catch(e){
+
+alert("Gagal menghapus: "+e.code+" — "+e.message);
+
+}
+
+}
+
+
+/* AKSI EDIT DAN DELETE */
+
+document.addEventListener("click",async e=>{
+
+const del=e.target.closest("[data-delete]");
+
+if(del){
+
+await removeRecord(del.dataset.delete,del.dataset.id);
+return;
+
+}
+
+
+const eb=e.target.closest("[data-edit-budget]");
+
+if(eb){
+
+const b=budgets.find(x=>x.id===eb.dataset.editBudget);
+if(!b)return;
+
+editingBudget=b.id;
+
+for(const [k,v] of Object.entries({
+
+module:b.module,
+item:b.item||b.itemName,
+budgetQty:b.budgetQty,
+budgetUnit:b.budgetUnit,
+budgetHK:b.budgetHK,
+budgetMaterial:b.budgetMaterial,
+period:b.period,
+dueDate:b.dueDate,
+block:b.block,
+note:b.note
+
+})){
+
+$("budgetForm").elements[k].value=v??"";
+
+}
+
+$("budgetForm").querySelector('button[type="submit"]').textContent="Update Budget";
+
+$("cancelBudgetEdit").classList.remove("hidden");
+
+showPage("budget");
+
+return;
+
+}
+
+
+const ep=e.target.closest("[data-edit-plan]");
+
+if(ep){
+
+const p=plans.find(x=>x.id===ep.dataset.editPlan);
+if(!p)return;
+
+editingPlan=p.id;
+
+for(const [k,v] of Object.entries({
+
+date:p.date,
+module:p.module,
+item:p.item,
+block:p.block,
+target:p.target,
+unit:p.unit,
+note:p.note
+
+})){
+
+$("planForm").elements[k].value=v??"";
+
+}
+
+$("planForm").querySelector('button[type="submit"]').textContent="Update Rencana";
+
+$("cancelPlanEdit").classList.remove("hidden");
+
+showPage("plans");
+
+}
+
+});
+
+
+/* BATAL EDIT BUDGET */
+
+$("cancelBudgetEdit").onclick=()=>{
+
+editingBudget=null;
+
+$("budgetForm").reset();
+
+$("budgetForm").querySelector('button[type="submit"]').textContent="Simpan Budget";
+
+$("cancelBudgetEdit").classList.add("hidden");
+
+};
+
+
+/* BATAL EDIT RENCANA */
+
+$("cancelPlanEdit").onclick=()=>{
+
+editingPlan=null;
+
+$("planForm").reset();
+
+$("planForm").querySelector('button[type="submit"]').textContent="Simpan Rencana";
+
+$("cancelPlanEdit").classList.add("hidden");
+
+};
+
+
+/* SIMPAN LAPORAN HARIAN */
+
+$("reportForm").onsubmit=e=>{
+
+e.preventDefault();
+
+save(
+e.target,
+"daily_reports",
+d=>({
+
+...d,
+quantity:num(d.quantity),
+hk:num(d.hk),
+tonase:num(d.tonase),
+jjg:num(d.jjg)
+
+}),
+"reportMsg"
+);
+
+};
+
+
+/* SIMPAN BUDGET */
+
+$("budgetForm").onsubmit=async e=>{
+
+e.preventDefault();
+
+const f=e.target;
+const d=formData(f);
+
+const data={
+
+...d,
+
+budgetQty:num(d.budgetQty),
+budgetHK:num(d.budgetHK),
+budgetMaterial:num(d.budgetMaterial),
+
+period:d.period||"2026",
+active:true,
+
+updatedAt:serverTimestamp()
+
+};
+
+try{
+
+if(editingBudget){
+
+await updateDoc(doc(db,"budgets",editingBudget),data);
+
+}else{
+
+await addDoc(collection(db,"budgets"),{
+
+...data,
+createdAt:serverTimestamp(),
+createdBy:currentUser.uid
+
+});
+
+}
+
+setMsg("budgetMsg","Budget berhasil disimpan.",true);
+
+f.reset();
+
+editingBudget=null;
+
+$("cancelBudgetEdit").classList.add("hidden");
+
+f.querySelector('button[type="submit"]').textContent="Simpan Budget";
+
+}catch(err){
+
+setMsg("budgetMsg","Gagal: "+err.code+" — "+err.message);
+
+}
+
+};
+
+
+/* SIMPAN MATERIAL */
+
+$("materialForm").onsubmit=e=>{
+
+e.preventDefault();
+
+save(
+e.target,
+"material_usage",
+d=>({...d,quantity:num(d.quantity)}),
+"materialMsg"
+);
+
+};
+
+
+/* SIMPAN STOK */
+
+$("stockForm").onsubmit=e=>{
+
+e.preventDefault();
+
+save(
+e.target,
+"stock_movements",
+d=>({...d,quantity:num(d.quantity)}),
+"stockMsg"
+);
+
+};
+
+
+/* SIMPAN RENCANA */
+
+$("planForm").onsubmit=async e=>{
+
+e.preventDefault();
+
+const f=e.target;
+const d=formData(f);
+
+const data={
+
+...d,
+target:num(d.target),
+updatedAt:serverTimestamp()
+
+};
+
+try{
+
+if(editingPlan){
+
+await updateDoc(doc(db,"next_day_plans",editingPlan),data);
+
+}else{
+
+await addDoc(collection(db,"next_day_plans"),{
+
+...data,
+createdAt:serverTimestamp(),
+createdBy:currentUser.uid
+
+});
+
+}
+
+setMsg("planMsg","Rencana berhasil disimpan.",true);
+
+f.reset();
+
+f.querySelectorAll('input[type="date"]').forEach(x=>{
+x.value=today();
+});
+
+editingPlan=null;
+
+$("cancelPlanEdit").classList.add("hidden");
+
+f.querySelector('button[type="submit"]').textContent="Simpan Rencana";
+
+}catch(err){
+
+setMsg("planMsg","Gagal: "+err.code+" — "+err.message);
+
+}
+
+};
+
+
+/* FILTER RIWAYAT */
+
+$("historyFilter").addEventListener("input",e=>{
+
+const q=e.target.value.toLowerCase();
+
+document.querySelectorAll("#historyRows tr").forEach(r=>{
+
+r.style.display=
+r.textContent.toLowerCase().includes(q)?"":"none";
+
+});
+
+});
+
+
+/* MANAJEMEN USER */
+
+function renderUsers(){
+
+$("userRows").innerHTML=users.map(u=>`
+
+<tr>
+<td>${esc(u.name)}</td>
+<td>${esc(u.email)}</td>
+<td>${esc(u.role)}</td>
+<td>${u.active===false?"Nonaktif":"Aktif"}</td>
+<td><small>${esc(u.id)}</small></td>
+</tr>
+
+`).join("");
+
+}
+
+
+$("userForm").onsubmit=async e=>{
+
+e.preventDefault();
+
+if(!isSuper()){
+
+setMsg("userMsg","Akses ditolak.");
+return;
+
+}
+
+const d=formData(e.target);
+
+try{
+
+const create=httpsCallable(functions,"adminCreateUser");
+
+const result=await create({
+
+name:d.name,
+email:d.email,
+password:d.password,
+role:d.role,
+active:d.active==="true"
+
+});
+
+setMsg(
+"userMsg",
+"Akun berhasil dibuat. UID: "+(result.data?.uid||""),
+true
+);
+
+e.target.reset();
+
+}catch(err){
+
+setMsg(
+"userMsg",
+"Gagal membuat akun: "+(err.code||"")+" — "+err.message
+);
+
+}
+
+};
+
+</script>
+</body>
+</html>
